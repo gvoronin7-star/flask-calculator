@@ -1,0 +1,304 @@
+/* Основные стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* Калькулятор */
+.calculator {
+    background: #2c3e50;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 380px;
+}
+
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calculator-header h1 {
+    color: #ecf0f1;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.version {
+    color: #95a5a6;
+    font-size: 12px;
+    background: #34495e;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+/* Дисплей */
+.display-container {
+    background: #1a252f;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: right;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.expression {
+    color: #95a5a6;
+    font-size: 14px;
+    min-height: 20px;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+}
+
+.display {
+    color: #ecf0f1;
+    font-size: 42px;
+    font-weight: 300;
+    word-wrap: break-word;
+    line-height: 1.2;
+}
+
+/* Кнопки */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.button-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 500;
+    padding: 20px 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+    user-select: none;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn:hover {
+    filter: brightness(1.1);
+}
+
+/* Цвета кнопок */
+.btn-number {
+    background: #34495e;
+    color: #ecf0f1;
+}
+
+.btn-number:hover {
+    background: #3d566e;
+}
+
+.btn-operator {
+    background: #e67e22;
+    color: #ffffff;
+}
+
+.btn-operator:hover {
+    background: #d35400;
+}
+
+.btn-function {
+    background: #9b59b6;
+    color: #ffffff;
+}
+
+.btn-function:hover {
+    background: #8e44ad;
+}
+
+.btn-equal {
+    background: #27ae60;
+    color: #ffffff;
+    grid-column: span 1;
+}
+
+.btn-equal:hover {
+    background: #229954;
+}
+
+.btn-clear {
+    background: #e74c3c;
+    color: #ffffff;
+}
+
+.btn-clear:hover {
+    background: #c0392b;
+}
+
+/* Статус */
+.status {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status.success {
+    background: rgba(39, 174, 96, 0.2);
+    color: #27ae60;
+}
+
+.status.error {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+}
+
+.status.info {
+    background: rgba(52, 152, 219, 0.2);
+    color: #3498db;
+}
+
+/* Лоадер */
+.loader {
+    display: none;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #34495e;
+    border-top: 3px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 10px auto;
+}
+
+.loader.active {
+    display: block;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Информация */
+.info {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 25px;
+    color: #ecf0f1;
+    max-width: 400px;
+    width: 100%;
+}
+
+.info h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.info ul {
+    list-style: none;
+    margin-bottom: 15px;
+}
+
+.info li {
+    padding: 5px 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.api-info {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 10px;
+}
+
+.api-info code {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .calculator {
+        padding: 15px;
+    }
+    
+    .btn {
+        padding: 15px 0;
+        font-size: 18px;
+    }
+    
+    .display {
+        font-size: 32px;
+    }
+    
+    .info {
+        display: none;
+    }
+}
+
+@media (min-width: 769px) {
+    .container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Анимация появления */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calculator,
+.info {
+    animation: fadeIn 0.5s ease-out;
+}

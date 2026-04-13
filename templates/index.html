@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор - Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <div class="calculator-header">
+                <h1>🧮 Калькулятор</h1>
+                <span class="version">Web v1.0</span>
+            </div>
+            
+            <!-- Дисплей -->
+            <div class="display-container">
+                <div class="expression" id="expression"></div>
+                <div class="display" id="display">0</div>
+            </div>
+            
+            <!-- Кнопки -->
+            <div class="buttons">
+                <div class="button-row">
+                    <button class="btn btn-function" data-value="C" data-action="clear">C</button>
+                    <button class="btn btn-function" data-value="←" data-action="backspace">←</button>
+                    <button class="btn btn-function" data-value="%" data-action="append">%</button>
+                    <button class="btn btn-operator" data-value="/" data-action="append">÷</button>
+                </div>
+                
+                <div class="button-row">
+                    <button class="btn btn-function" data-value="sqrt" data-action="function">√</button>
+                    <button class="btn btn-number" data-value="7" data-action="append">7</button>
+                    <button class="btn btn-number" data-value="8" data-action="append">8</button>
+                    <button class="btn btn-number" data-value="9" data-action="append">9</button>
+                </div>
+                
+                <div class="button-row">
+                    <button class="btn btn-function" data-value="^" data-action="append">xʸ</button>
+                    <button class="btn btn-number" data-value="4" data-action="append">4</button>
+                    <button class="btn btn-number" data-value="5" data-action="append">5</button>
+                    <button class="btn btn-number" data-value="6" data-action="append">6</button>
+                </div>
+                
+                <div class="button-row">
+                    <button class="btn btn-function" data-value="x²" data-action="square">x²</button>
+                    <button class="btn btn-number" data-value="1" data-action="append">1</button>
+                    <button class="btn btn-number" data-value="2" data-action="append">2</button>
+                    <button class="btn btn-number" data-value="3" data-action="append">3</button>
+                </div>
+                
+                <div class="button-row">
+                    <button class="btn btn-function" data-value="(" data-action="append">(</button>
+                    <button class="btn btn-function" data-value=")" data-action="append">)</button>
+                    <button class="btn btn-number" data-value="0" data-action="append">0</button>
+                    <button class="btn btn-number" data-value="." data-action="append">.</button>
+                </div>
+                
+                <div class="button-row">
+                    <button class="btn btn-operator" data-value="*" data-action="append">×</button>
+                    <button class="btn btn-operator" data-value="-" data-action="append">−</button>
+                    <button class="btn btn-operator" data-value="+" data-action="append">+</button>
+                    <button class="btn btn-equal" data-value="=" data-action="calculate">=</button>
+                </div>
+            </div>
+            
+            <!-- Статус -->
+            <div class="status" id="status"></div>
+            
+            <!-- Лоадер -->
+            <div class="loader" id="loader"></div>
+        </div>
+        
+        <!-- Информация -->
+        <div class="info">
+            <h2>Возможности</h2>
+            <ul>
+                <li>➕ Базовые операции: +, −, ×, ÷</li>
+                <li>√ Квадратный корень</li>
+                <li>ʸ Возведение в степень</li>
+                <li>² Возведение в квадрат</li>
+                <li>% Процент</li>
+                <li>( ) Скобки</li>
+            </ul>
+            <p class="api-info">
+                API доступен по адресу: <code>/api/calculate</code>
+            </p>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

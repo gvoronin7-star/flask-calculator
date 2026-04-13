@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # Flask Backend API
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: calculator-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - calculator-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    volumes:
+      - ./logs:/app/logs
+
+  # Frontend Monitor Dashboard
+  frontend:
+    build:
+      context: ./monitor
+      dockerfile: Dockerfile
+    container_name: calculator-monitor
+    ports:
+      - "8080:8080"
+    environment:
+      - BACKEND_URL=http://backend:5000
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - backend
+      - redis
+    restart: unless-stopped
+    networks:
+      - calculator-network
+
+  # Redis для кэширования и истории
+  redis:
+    image: redis:7-alpine
+    container_name: calculator-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    networks:
+      - calculator-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  calculator-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+  app-logs:

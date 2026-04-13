@@ -1,0 +1,28 @@
+# Code Owners for Flask Calculator Project
+
+# Everyone is the owner of the root
+/ @nlp-core-team
+
+# Python code
+*.py @nlp-core-team
+
+# Documentation
+*.md @nlp-core-team
+
+# Docker
+Dockerfile @nlp-core-team
+docker-compose.yml @nlp-core-team
+*.dockerignore @nlp-core-team
+
+# Static files
+static/ @nlp-core-team
+templates/ @nlp-core-team
+
+# Tests
+test_*.py @nlp-core-team
+
+# CI/CD
+.github/ @nlp-core-team
+
+# Monitor service
+monitor/ @nlp-core-team
